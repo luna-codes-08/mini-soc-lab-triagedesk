@@ -1,0 +1,10 @@
+title: Encoded PowerShell Command
+logsource: {product: windows, category: process_creation}
+detection:
+  image:
+    Image|endswith: ['\powershell.exe', '\pwsh.exe']
+  cli:
+    CommandLine|contains: [' -e ', ' -enc ', ' -EncodedCommand ', 'FromBase64String']
+  condition: image and cli
+level: high
+tags: [attack.execution, attack.t1059.001]

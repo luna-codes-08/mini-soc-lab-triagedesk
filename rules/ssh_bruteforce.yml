@@ -1,1 +1,30 @@
-
+title: SSH Failed Logon
+name: ssh_failed
+logsource: {product: linux, service: sshd}
+detection:
+  keywords: ['Failed password']
+  condition: keywords
+---
+title: SSH Successful Logon
+name: ssh_success
+logsource: {product: linux, service: sshd}
+detection:
+  keywords: ['Accepted password']
+  condition: keywords
+---
+title: Many SSH Failures
+name: ssh_many_failed
+correlation:
+  type: event_count
+  rules: [ssh_failed]
+  group-by: [src_ip]   # your pipeline must extract this field
+  timespan: 5m
+  condition: {gte: 8}
+---
+title: SSH Brute Force Followed by Success
+correlation:
+  type: temporal_ordered
+  rules: [ssh_many_failed, ssh_success]
+  group-by: [src_ip]
+  timespan: 5m
+level: high

@@ -1,0 +1,9 @@
+title: Cron or Systemd Persistence
+logsource: {product: linux, category: file_event}
+detection:
+  path:
+    TargetFilename|startswith: ['/etc/cron', '/var/spool/cron', '/etc/systemd/system/']
+  package_manager:
+    Image|endswith: ['/dpkg', '/apt', '/rpm', '/dnf']
+  condition: path and not package_manager
+level: medium

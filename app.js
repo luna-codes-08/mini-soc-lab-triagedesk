@@ -22,14 +22,20 @@ try {
 const saveNotes = () => {
   try {
     localStorage.setItem('soc-notes', JSON.stringify(notes));
-  } catch {}
+    return true;
+  } catch {
+    $('#status').textContent = 'Could not save investigation notes.';
+    return false;
+  }
 };
 
 const saveEvents = () => {
   try {
     localStorage.setItem('soc-events', JSON.stringify(events));
+    return true;
   } catch {
     $('#status').textContent = 'Could not save events in browser storage.';
+    return false;
   }
 };
 
@@ -57,8 +63,7 @@ function load(list) {
 
   saveEvents();
 
-  $('#status').textContent =
-    `Loaded ${list.length} events.`;
+  $('#status').textContent = `Loaded ${list.length} events.`;
 
   $('#detail').innerHTML =
     '<h2>Triage</h2><p>Select an alert to see its evidence.</p>';
@@ -105,7 +110,7 @@ function render() {
         <td>${esc(e.srcIp)}</td>
         <td>${esc(info(e))}</td>
       </tr>
-    `).join('');
+    `).join('') || '<tr><td colspan="6">No matching events.</td></tr>';
 }
 
 function show(a) {
@@ -137,28 +142,43 @@ function show(a) {
             'Closed: true positive',
             'Closed: false positive'
           ].map(s =>
-            `<option ${s === n.status ? 'selected' : ''}>${s}</option>`
+            `<option ${s === (n.status || 'New') ? 'selected' : ''}>${s}</option>`
           ).join('')}
         </select>
       </label>
     </p>
 
     <textarea id="note" rows="4"
-      placeholder="What did you check, and what did you conclude?">${esc(n.text)}</textarea>
+      placeholder="What did you check, and what did you conclude?">${esc(n.text || '')}</textarea>
+
+    <p class="save-message" id="save-message">
+      ✓ Investigation changes are saved automatically.
+    </p>
   `;
 
-  const update = () => {
+  const state = $('#state');
+  const note = $('#note');
+
+  // Save status when it changes.
+  state.onchange = () => {
     notes[a.id] = {
-      status: $('#state').value,
-      text: $('#note').value
+      status: state.value,
+      text: note.value
     };
 
     saveNotes();
     render();
   };
 
-  $('#state').onchange = update;
-  $('#note').oninput = update;
+  // Save notes without rebuilding the textarea.
+  note.oninput = () => {
+    notes[a.id] = {
+      status: state.value,
+      text: note.value
+    };
+
+    saveNotes();
+  };
 
   render();
 }
@@ -181,6 +201,8 @@ $('#upload').onchange = async e => {
   } catch {
     $('#status').textContent = 'That file is not valid JSON.';
   }
+
+  e.target.value = '';
 };
 
 $('#export').onclick = () => {
@@ -200,7 +222,6 @@ $('#export').onclick = () => {
 `).join('\n');
 
   const link = document.createElement('a');
-
   const url = URL.createObjectURL(
     new Blob([md], { type: 'text/markdown' })
   );
@@ -212,38 +233,35 @@ $('#export').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-// Restore previously loaded events after refreshing the page.
+// Restore events and investigation records after refresh.
 function restore() {
   try {
+    const savedNotes = localStorage.getItem('soc-notes');
+    notes = savedNotes ? JSON.parse(savedNotes) : {};
+
     const saved = localStorage.getItem('soc-events');
 
-    if (!saved) {
-      render();
-      return;
-    }
+    if (saved) {
+      const list = JSON.parse(saved);
 
-    const list = JSON.parse(saved);
+      if (
+        Array.isArray(list) &&
+        list.every(e => e && e.action && !isNaN(Date.parse(e.ts)))
+      ) {
+        events = list;
+        alerts = detect(events);
 
-    if (
-      Array.isArray(list) &&
-      list.every(e => e && e.action && !isNaN(Date.parse(e.ts)))
-    ) {
-      events = list;
-      alerts = detect(events);
-
-      $('#status').textContent =
-        `Restored ${events.length} saved events.`;
-
-      $('#detail').innerHTML =
-        '<h2>Triage</h2><p>Select an alert to see its evidence.</p>';
+        $('#status').textContent =
+          `Restored ${events.length} saved events.`;
+      }
     }
   } catch {
-    events = [];
-    alerts = [];
-    $('#status').textContent = 'Could not restore saved events.';
+    $('#status').textContent = 'Could not restore saved data.';
   }
 
   render();
+
+  if (current) show(current);
 }
 
 restore();

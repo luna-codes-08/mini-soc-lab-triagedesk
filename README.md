@@ -237,13 +237,6 @@ Detection results depend on the predefined rules and simulated dataset.
 
 ---
 
-## 📚 References
-
-- [MITRE ATT&CK](https://attack.mitre.org/)
-- [Sigma](https://sigmahq.io/)
-- [TheHive Project](https://thehive-project.org/)
-
----
 
 ## 📌 Project Information
 

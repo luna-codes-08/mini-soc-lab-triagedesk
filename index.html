@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini SOC Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Mini SOC Lab</h1>
+  <p>Load logs, run detections, triage alerts. Everything stays in your browser.</p>
+  <div class="bar">
+    <button id="sample">Load sample attack</button>
+    <label class="file">Upload JSON logs<input type="file" id="upload" accept=".json"></label>
+    <button id="export">Export incident report</button>
+  </div>
+  <p id="status" role="status"></p>
+</header>
+<section id="stats"></section>
+<main>
+  <section><h2>Alerts</h2><div id="alerts"></div></section>
+  <section id="detail"><h2>Triage</h2><p>Select an alert to see its evidence.</p></section>
+</main>
+<section class="logs">
+  <h2>Events</h2>
+  <input id="search" placeholder="Search host, user, IP or command">
+  <div class="scroll"><table>
+    <thead><tr><th>Time (UTC)</th><th>Host</th><th>Event</th><th>User</th><th>Source IP</th><th>Detail</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

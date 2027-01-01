@@ -1,37 +1,551 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mini SOC Lab</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="TriageDesk — An educational Security Operations Center investigation and alert triage platform.">
+  <title>TriageDesk | Security Operations Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<header>
-  <h1>Mini SOC Lab</h1>
-  <p>Load logs, run detections, triage alerts. Everything stays in your browser.</p>
-  <div class="bar">
-    <button id="sample">Load sample attack</button>
-    <label class="file">Upload JSON logs<input type="file" id="upload" accept=".json"></label>
-    <button id="export">Export incident report</button>
-  </div>
-  <p id="status" role="status"></p>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-icon">T</span>
+    <span>Triage<span class="brand-light">Desk</span></span>
+  </a>
+
+  <nav class="navigation">
+    <a href="#platform">Platform</a>
+    <a href="#workspace">Workspace</a>
+    <a href="#detections">Detections</a>
+    <a href="#methodology">Methodology</a>
+  </nav>
+
+  <a href="#workspace" class="nav-button">Explore Workspace ↗</a>
 </header>
-<section id="stats"></section>
+
 <main>
-  <section><h2>Alerts</h2><div id="alerts"></div></section>
-  <section id="detail"><h2>Triage</h2><p>Select an alert to see its evidence.</p></section>
-</main>
-<section class="logs">
-  <h2>Events</h2>
-  <input id="search" placeholder="Search host, user, IP or command">
-  <div class="scroll"><table>
-    <thead><tr><th>Time (UTC)</th><th>Host</th><th>Event</th><th>User</th><th>Source IP</th><th>Detail</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="live-dot"></span>
+      SECURITY OPERATIONS • EDUCATIONAL LAB
+    </div>
+
+    <h1>
+      Turn security events<br>
+      into <span class="gradient-text">actionable insights.</span>
+    </h1>
+
+    <p class="hero-description">
+      TriageDesk is a browser-based Security Operations Center
+      simulation designed to explore security events, detect
+      suspicious activity and investigate alerts through a
+      structured workflow.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#workspace" class="primary-button">Explore the platform ↗</a>
+      <a href="#platform" class="secondary-button">Discover features</a>
+    </div>
+
+    <div class="hero-note">
+      <span>✓</span> Simulated security events
+      <span>✓</span> Rule-based detection
+      <span>✓</span> Investigation workflow
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-window">
+      <div class="window-top">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        <span>TRIAGEDESK / SECURITY OVERVIEW</span>
+        <span class="window-status">DEMO</span>
+      </div>
+
+      <div class="visual-body">
+        <div class="visual-heading">
+          <div>
+            <small>SECURITY OPERATIONS</small>
+            <h3>Threat overview</h3>
+          </div>
+          <span class="demo-tag">SIMULATED DATA</span>
+        </div>
+
+        <div class="visual-stats">
+          <div><small>Events</small><strong>34</strong><span>Sample dataset</span></div>
+          <div><small>Alerts</small><strong>07</strong><span>Detected</span></div>
+          <div><small>High severity</small><strong class="red-text">04</strong><span>Needs review</span></div>
+        </div>
+
+        <div class="visual-chart">
+          <div class="chart-heading">
+            <strong>Event activity</strong>
+            <span>Illustrative overview</span>
+          </div>
+          <div class="chart-bars">
+            <i style="height:35%"></i>
+            <i style="height:55%"></i>
+            <i style="height:42%"></i>
+            <i style="height:75%"></i>
+            <i style="height:50%"></i>
+            <i style="height:90%"></i>
+            <i style="height:65%"></i>
+            <i style="height:100%"></i>
+            <i style="height:58%"></i>
+            <i style="height:78%"></i>
+            <i style="height:45%"></i>
+            <i style="height:68%"></i>
+          </div>
+        </div>
+
+        <div class="visual-alert">
+          <span class="alert-symbol">!</span>
+          <div><strong>Suspicious activity detected</strong><small>Example alert • Investigation required</small></div>
+          <span class="severity">HIGH</span>
+        </div>
+      </div>
+    </div>
+    <div class="floating-label label-one">⌁ Detection engine</div>
+    <div class="floating-label label-two">◈ MITRE ATT&CK</div>
+  </div>
 </section>
+
+<!-- TRUST STRIP -->
+<section class="technology-strip">
+  <span>BUILT AROUND SECURITY OPERATIONS CONCEPTS</span>
+  <div>
+    <strong>SIEM</strong>
+    <strong>MITRE ATT&CK</strong>
+    <strong>LOG ANALYSIS</strong>
+    <strong>INCIDENT RESPONSE</strong>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="section intro-section" id="platform">
+  <div class="section-label">01 / THE PLATFORM</div>
+  <div class="intro-grid">
+    <div>
+      <h2>A practical environment for understanding security operations.</h2>
+    </div>
+    <div>
+      <p class="section-description">
+        Security teams work with large amounts of event data.
+        Identifying unusual activity, understanding alerts and
+        documenting investigations are important parts of
+        incident response.
+      </p>
+      <p class="section-description">
+        TriageDesk brings these concepts into one interactive
+        educational environment, demonstrating how an analyst
+        can move from raw events to a structured investigation.
+      </p>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon blue-bg">⌕</div>
+      <h3>Event analysis</h3>
+      <p>Explore simulated Windows and Linux events through a structured event viewer.</p>
+      <span>01 — VISIBILITY</span>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon teal-bg">⌁</div>
+      <h3>Rule-based detection</h3>
+      <p>Identify suspicious patterns using a JavaScript-based detection engine.</p>
+      <span>02 — DETECTION</span>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon purple-bg">◈</div>
+      <h3>Alert investigation</h3>
+      <p>Review alert details, update investigation status and record analyst notes.</p>
+      <span>03 — INVESTIGATION</span>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon orange-bg">▤</div>
+      <h3>Incident reporting</h3>
+      <p>Export investigation summaries in Markdown for documentation.</p>
+      <span>04 — REPORTING</span>
+    </article>
+  </div>
+</section>
+
+<!-- WORKSPACE -->
+<section class="workspace-section" id="workspace">
+  <div class="section workspace-inner">
+    <div class="section-label light-label">02 / INTERACTIVE WORKSPACE</div>
+
+    <div class="workspace-heading">
+      <div>
+        <h2>Security operations workspace.</h2>
+        <p>Explore the sample dataset and investigate generated alerts.</p>
+      </div>
+      <span class="simulation-pill"><i></i> SIMULATION ENVIRONMENT</span>
+    </div>
+
+    <div class="workspace-toolbar">
+      <div>
+        <span class="workspace-indicator"></span>
+        <strong>Security monitoring overview</strong>
+      </div>
+      <div class="toolbar-actions">
+        <button id="sample" class="tool-button">↻ Load sample events</button>
+        <label class="tool-button upload-button">
+          ↑ Upload JSON
+          <input id="upload" type="file" accept=".json,application/json" hidden>
+        </label>
+        <button id="export" class="tool-button export-button">↓ Export report</button>
+      </div>
+    </div>
+
+    <div class="monitoring-status">
+      <span id="status">Ready to load sample data</span>
+      <span>Educational simulation • No live log collection</span>
+    </div>
+
+    <div class="stats-grid" id="stats">
+      <div class="empty-stat">Load sample events to view statistics</div>
+    </div>
+
+    <div class="workspace-grid">
+      <div class="workspace-panel alerts-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">DETECTION OUTPUT</span>
+            <h3>Security alerts</h3>
+          </div>
+          <span class="panel-icon">⌁</span>
+        </div>
+        <div id="alerts" class="alerts-list">
+          <div class="empty-state">
+            <span>⌕</span>
+            <h4>No alerts loaded</h4>
+            <p>Load the sample dataset to view detected alerts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-panel investigation-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">ANALYST WORKSPACE</span>
+            <h3>Investigation details</h3>
+          </div>
+          <span class="panel-icon">◈</span>
+        </div>
+        <div id="detail" class="detail-content">
+          <div class="empty-state">
+            <span>◈</span>
+            <h4>Select an alert</h4>
+            <p>Choose an alert to inspect its details and manage its investigation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-panel event-panel">
+      <div class="panel-heading event-heading">
+        <div>
+          <span class="panel-kicker">RAW EVENT DATA</span>
+          <h3>Security event explorer</h3>
+          <p>Search and inspect the events in your loaded dataset.</p>
+        </div>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="Search events...">
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="event-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>System</th>
+              <th>Action</th>
+              <th>User</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td colspan="5" class="table-empty">Load sample events to explore security logs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETECTION -->
+<section class="section detection-section" id="detections">
+  <div class="section-label">03 / DETECTION CAPABILITIES</div>
+
+  <div class="section-heading-row">
+    <div>
+      <h2>From suspicious patterns to security alerts.</h2>
+      <p class="section-description">
+        The detection engine evaluates sample events against
+        predefined rules and generates alerts for investigation.
+      </p>
+    </div>
+    <div class="number-decoration">07</div>
+  </div>
+
+  <div class="detection-grid">
+    <article class="detection-card">
+      <span class="rule-number">RULE 01</span>
+      <div class="rule-icon">⌑</div>
+      <h3>Authentication anomalies</h3>
+      <p>Identify unusual authentication patterns in simulated logs.</p>
+      <span class="rule-category">IDENTITY SECURITY</span>
+    </article>
+
+    <article class="detection-card">
+      <span class="rule-number">RULE 02</span>
+      <div class="rule-icon">⌘</div>
+      <h3>Suspicious command activity</h3>
+      <p>Review command-related indicators in sample event data.</p>
+      <span class="rule-category">ENDPOINT SECURITY</span>
+    </article>
+
+    <article class="detection-card">
+      <span class="rule-number">RULE 03</span>
+      <div class="rule-icon">◉</div>
+      <h3>Process monitoring</h3>
+      <p>Examine process-related events for suspicious activity.</p>
+      <span class="rule-category">PROCESS ANALYSIS</span>
+    </article>
+
+    <article class="detection-card">
+      <span class="rule-number">RULE 04</span>
+      <div class="rule-icon">⇄</div>
+      <h3>Network indicators</h3>
+      <p>Inspect network-related event patterns in the sample dataset.</p>
+      <span class="rule-category">NETWORK SECURITY</span>
+    </article>
+
+    <article class="detection-card">
+      <span class="rule-number">RULE 05</span>
+      <div class="rule-icon">▣</div>
+      <h3>Privilege-related activity</h3>
+      <p>Highlight selected privilege-related events for analyst review.</p>
+      <span class="rule-category">ACCESS CONTROL</span>
+    </article>
+
+    <article class="detection-card">
+      <span class="rule-number">RULE 06</span>
+      <div class="rule-icon">⌁</div>
+      <h3>Encoded content analysis</h3>
+      <p>Decode Base64 PowerShell content to support event analysis.</p>
+      <span class="rule-category">CONTENT ANALYSIS</span>
+    </article>
+
+    <article class="detection-card">
+      <span class="rule-number">RULE 07</span>
+      <div class="rule-icon">◈</div>
+      <h3>Anomaly detection</h3>
+      <p>Explore anomaly indicators and unusual event patterns.</p>
+      <span class="rule-category">BEHAVIOURAL ANALYSIS</span>
+    </article>
+  </div>
+</section>
+
+<!-- MITRE -->
+<section class="mitre-section">
+  <div class="section mitre-inner">
+    <div class="section-label light-label">04 / THREAT FRAMEWORK</div>
+    <div class="mitre-grid">
+      <div>
+        <div class="mitre-symbol">◈</div>
+        <h2>Connect detections with MITRE ATT&CK.</h2>
+        <p>
+          The project maps selected detection rules to relevant
+          MITRE ATT&CK techniques, helping users understand how
+          security observations relate to documented adversary
+          behaviour.
+        </p>
+        <a href="https://attack.mitre.org/" target="_blank" rel="noopener" class="mitre-link">
+          Explore MITRE ATT&CK ↗
+        </a>
+      </div>
+      <div class="framework-card">
+        <span>FRAMEWORK REFERENCE</span>
+        <h3>MITRE<br><strong>ATT&CK</strong></h3>
+        <div class="framework-line"></div>
+        <p>Adversarial Tactics, Techniques & Common Knowledge</p>
+        <div class="framework-tags">
+          <span>TACTICS</span><span>TECHNIQUES</span><span>DETECTION</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="section methodology-section" id="methodology">
+  <div class="section-label">05 / INVESTIGATION METHODOLOGY</div>
+  <h2>A structured approach to alert triage.</h2>
+  <p class="section-description">
+    TriageDesk demonstrates a simplified workflow used to
+    understand and document security alerts.
+  </p>
+
+  <div class="workflow">
+    <article class="workflow-step">
+      <span class="step-count">01</span>
+      <div class="step-line"></div>
+      <h3>Collect</h3>
+      <p>Load simulated security events from the sample dataset or a JSON file.</p>
+    </article>
+
+    <article class="workflow-step">
+      <span class="step-count">02</span>
+      <div class="step-line"></div>
+      <h3>Detect</h3>
+      <p>Evaluate events using the predefined detection rules.</p>
+    </article>
+
+    <article class="workflow-step">
+      <span class="step-count">03</span>
+      <div class="step-line"></div>
+      <h3>Investigate</h3>
+      <p>Review alert details, examine evidence and record analyst notes.</p>
+    </article>
+
+    <article class="workflow-step">
+      <span class="step-count">04</span>
+      <div class="step-line"></div>
+      <h3>Document</h3>
+      <p>Update alert status and export an incident report.</p>
+    </article>
+  </div>
+</section>
+
+<!-- PLAYBOOKS -->
+<section class="playbook-section">
+  <div class="section playbook-inner">
+    <div class="section-label">06 / KNOWLEDGE & DOCUMENTATION</div>
+    <div class="playbook-heading">
+      <div>
+        <h2>Knowledge that supports investigation.</h2>
+        <p>Explore security references and incident response resources.</p>
+      </div>
+    </div>
+
+    <div class="resource-grid">
+      <a href="https://sigmahq.io/" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">Σ</span>
+        <div>
+          <small>DETECTION RULE FORMAT</small>
+          <h3>Sigma rules</h3>
+          <p>Learn about a generic signature format for describing security detections.</p>
+          <span class="resource-link">Explore resource ↗</span>
+        </div>
+      </a>
+
+      <a href="https://attack.mitre.org/" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">◈</span>
+        <div>
+          <small>THREAT KNOWLEDGE BASE</small>
+          <h3>MITRE ATT&CK</h3>
+          <p>Understand adversary tactics, techniques and security detection concepts.</p>
+          <span class="resource-link">Explore resource ↗</span>
+        </div>
+      </a>
+
+      <a href="#workspace" class="resource-card">
+        <span class="resource-icon">▤</span>
+        <div>
+          <small>PROJECT DOCUMENTATION</small>
+          <h3>Incident reports</h3>
+          <p>Generate a Markdown report from the simulated investigation workspace.</p>
+          <span class="resource-link">Open workspace ↗</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section">
+  <div class="about-card">
+    <div class="about-content">
+      <div class="section-label light-label">07 / ABOUT THE PROJECT</div>
+      <h2>Learning security operations through practical simulation.</h2>
+      <p>
+        TriageDesk is an educational cybersecurity project
+        demonstrating core SOC concepts through simulated
+        event data, automated rule-based detection and
+        structured alert investigation.
+      </p>
+      <a href="#workspace" class="about-button">Explore the workspace ↗</a>
+    </div>
+    <div class="about-decoration">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit-core">T</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="brand footer-logo" href="#home">
+        <span class="brand-icon">T</span>
+        <span>Triage<span class="brand-light">Desk</span></span>
+      </a>
+      <p>An educational Security Operations Center simulation for exploring security events, detection and incident triage.</p>
+    </div>
+
+    <div class="footer-column">
+      <strong>PLATFORM</strong>
+      <a href="#platform">Overview</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#detections">Detection rules</a>
+    </div>
+
+    <div class="footer-column">
+      <strong>RESOURCES</strong>
+      <a href="#methodology">Methodology</a>
+      <a href="#workspace">Incident reports</a>
+      <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&CK</a>
+    </div>
+
+    <div class="footer-column">
+      <strong>PROJECT</strong>
+      <a href="https://github.com/luna-codes-08/mini-soc-lab-triagedesk" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2027 TriageDesk. Educational project.</span>
+    <span>Built for learning • Not a production security monitoring service.</span>
+  </div>
+</footer>
+
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>
